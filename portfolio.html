@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/dark_theme.css">
-  <link rel="stylesheet" href="css/darkmode_overrides.css">
+  <link rel="stylesheet" href="css/dark_theme.css?v=2.2">
+  <link rel="stylesheet" href="css/darkmode_overrides.css?v=2.2">
+  <link rel="stylesheet" href="css/portfolio.css">
   <script>
     (function () {
       var s = localStorage.getItem('ww-theme');
@@ -28,7 +29,10 @@
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="main.html">WITERLOO</a>
+      <a class="navbar-brand" href="main.html">
+        <span class="brand-title">Witold Włuczkowski</span>
+        <span class="brand-subtitle">professional portfolio</span>
+      </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -62,46 +66,57 @@
   </nav>
 
   <!-- Hero Section (Smaller) -->
-  <section class="hero-section d-flex align-items-center" style="padding: 100px 0 60px;">
-    <div class="container text-center">
-      <h1>My Projects</h1>
-      <p class="mx-auto">A collection of projects I've developed in my free time to stay sharp, experiment with new
-        technologies, and solve personal challenges.</p>
+  <section class="portfolio-hero">
+    <div class="container">
+      <div class="portfolio-hero-content">
+        <span class="portfolio-hero-kicker">Selected work · 2026</span>
+        <h1>Projects built with <span>purpose.</span></h1>
+        <p>A focused collection of applications, experiments and tools built to solve problems and explore
+          technologies.</p>
+        <div class="portfolio-hero-stats">
+          <div><strong>A lot of</strong><span>Projects</span></div>
+          <div><strong>Many</strong><span>Live applications</span></div>
+          <div><strong>Python</strong><span>Primary programming language</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Portfolio Content -->
-  <section class="section-content bg-white">
+  <section class="section-content bg-white portfolio-section">
     <div class="container">
+      <div class="portfolio-section-heading">
+        <div>
+          <span>Project gallery</span>
+          <h2>Explore the work</h2>
+        </div>
+        <p>Open a project logo for a visual walkthrough with screenshots, features and live links.</p>
+      </div>
       <div class="row justify-content-center">
         <!-- Project 1 – FlatAnalyzer -->
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="project-card">
-            <div style="
-              height: 200px;
-              background: linear-gradient(135deg, #0a0e1a 0%, #1a2236 40%, #0f172a 100%);
-              display: flex; align-items: center; justify-content: center;
-              flex-direction: column; gap: 10px;
-              border-bottom: 1px solid rgba(99,102,241,0.2);
-            ">
-              <div style="font-size: 2.5rem;">🏠</div>
-              <div
-                style="font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; color: #818cf8; text-transform: uppercase; text-align: center; padding: 0 15px;">
-                Python · FastAPI · NBP Data</div>
-            </div>
+            <button type="button" class="project-logo-button" data-toggle="modal" data-target="#projectModal"
+              data-project="flatAnalyzer" aria-label="Open FlatAnalyzer project details">
+              <span class="project-logo-frame"
+                style="background: linear-gradient(135deg, #0a0e1a 0%, #1a2236 40%, #0f172a 100%);">
+                <span class="project-logo-icon" aria-hidden="true">🏠</span>
+                <span class="project-logo-tech">Python · FastAPI · NBP Data</span>
+              </span>
+            </button>
             <div class="project-card-body">
               <h3>FlatAnalyzer</h3>
               <p>A personal project designed to analyze Polish real estate trends using NBP data. It provides
                 interactive insights into market transactions from 2015 to 2025. Developed as a way to experiment with
                 FastAPI and data processing.</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <span
+              <div class="project-tags">
+                <span class="project-tag project-tag-python"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(99,102,241,0.15); color:#818cf8; font-weight:600;">Python</span>
-                <span
+                <span class="project-tag project-tag-fastapi"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(34,211,238,0.1); color:#22d3ee; font-weight:600;">FastAPI</span>
-                <span
+                <span class="project-tag project-tag-chartjs"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(245,158,11,0.12); color:#f59e0b; font-weight:600;">Chart.js</span>
-                <span
+                <span class="project-tag project-tag-pytest"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(16,185,129,0.12); color:#10b981; font-weight:600;">pytest</span>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -120,31 +135,27 @@
         <!-- Project 2 – interview_helper -->
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="project-card">
-            <div style="
-              height: 200px;
-              background: linear-gradient(135deg, #0a1628 0%, #0f2a1a 40%, #0a1628 100%);
-              display: flex; align-items: center; justify-content: center;
-              flex-direction: column; gap: 10px;
-              border-bottom: 1px solid rgba(16,185,129,0.2);
-            ">
-              <div style="font-size: 2.5rem;">🧠</div>
-              <div
-                style="font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; color: #10b981; text-transform: uppercase; text-align: center; padding: 0 15px;">
-                Python · FastAPI · Groq AI · Docker</div>
-            </div>
+            <button type="button" class="project-logo-button" data-toggle="modal" data-target="#projectModal"
+              data-project="interviewHelper" aria-label="Open Interview Helper project details">
+              <span class="project-logo-frame"
+                style="background: linear-gradient(135deg, #0a1628 0%, #0f2a1a 40%, #0a1628 100%);">
+                <span class="project-logo-icon" aria-hidden="true">🧠</span>
+                <span class="project-logo-tech" style="color:#10b981;">Python · FastAPI · Groq AI · Docker</span>
+              </span>
+            </button>
             <div class="project-card-body">
               <h3>Interview Helper</h3>
               <p>A daily training tool for technical interviews. Generates 20 curated questions (16 theory
                 + 4 practice) across Python, FastAPI, Django, SQL, Docker, Kubernetes, and AI/RAG — with Groq AI
                 integration and educational multi-sentence explanations.</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <span
+              <div class="project-tags">
+                <span class="project-tag project-tag-python"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(99,102,241,0.15); color:#818cf8; font-weight:600;">Python</span>
-                <span
+                <span class="project-tag project-tag-fastapi"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(16,185,129,0.1); color:#10b981; font-weight:600;">FastAPI</span>
-                <span
+                <span class="project-tag project-tag-docker"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(34,211,238,0.1); color:#22d3ee; font-weight:600;">Docker</span>
-                <span
+                <span class="project-tag project-tag-groq"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(245,158,11,0.12); color:#f59e0b; font-weight:600;">Groq
                   AI</span>
               </div>
@@ -162,32 +173,28 @@
         <!-- Project 3 – D&D Character Creator -->
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="project-card">
-            <div style="
-              height: 200px;
-              background: linear-gradient(135deg, #1a0f2e 0%, #2d1654 40%, #0f0a1e 100%);
-              display: flex; align-items: center; justify-content: center;
-              flex-direction: column; gap: 10px;
-              border-bottom: 1px solid rgba(167,139,250,0.2);
-            ">
-              <div style="font-size: 2.5rem;">⚔️</div>
-              <div
-                style="font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; color: #c4b5fd; text-transform: uppercase; text-align: center; padding: 0 15px;">
-                Python · FastAPI · Docker</div>
-            </div>
+            <button type="button" class="project-logo-button" data-toggle="modal" data-target="#projectModal"
+              data-project="dndCreator" aria-label="Open D&D 5e Character Creator project details">
+              <span class="project-logo-frame"
+                style="background: linear-gradient(135deg, #1a0f2e 0%, #2d1654 40%, #0f0a1e 100%);">
+                <span class="project-logo-icon" aria-hidden="true">⚔️</span>
+                <span class="project-logo-tech" style="color:#c4b5fd;">Python · FastAPI · Docker</span>
+              </span>
+            </button>
             <div class="project-card-body">
               <h3>D&D 5e Character Creator</h3>
               <p>A web app for building and managing Dungeons & Dragons 5th Edition characters. Supports race, class,
                 and ability score selection with automatic stat calculations — built to explore FastAPI and
                 containerized
                 deployment with Docker.</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <span
+              <div class="project-tags">
+                <span class="project-tag project-tag-python"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(99,102,241,0.15); color:#818cf8; font-weight:600;">Python</span>
-                <span
+                <span class="project-tag project-tag-fastapi"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(16,185,129,0.1); color:#10b981; font-weight:600;">FastAPI</span>
-                <span
+                <span class="project-tag project-tag-docker"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(34,211,238,0.1); color:#22d3ee; font-weight:600;">Docker</span>
-                <span
+                <span class="project-tag project-tag-dnd"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(167,139,250,0.15); color:#c4b5fd; font-weight:600;">D&D
                   5e</span>
               </div>
@@ -205,8 +212,8 @@
 
         <!-- Project 3 – D&D Companion -->
         <div class="col-lg-4 col-md-6 mb-4">
-          <div class="project-card" style="opacity: 0.85;">
-            <div style="
+          <div class="project-card">
+            <div class="project-logo-frame project-logo-frame-static" style="
               height: 200px;
               background: linear-gradient(135deg, #2d1b1b 0%, #4a0e0e 40%, #1a0a0a 100%);
               display: flex; align-items: center; justify-content: center;
@@ -226,14 +233,14 @@
               <h3>D&D Campaign Companion</h3>
               <p>A hobby project I'm building to manage D&D campaigns for my friends. It allows me to explore modern
                 frontend patterns like HTMX while handling complex game logic and initiative tracking. (In Progress)</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <span
+              <div class="project-tags">
+                <span class="project-tag project-tag-python"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(99,102,241,0.15); color:#818cf8; font-weight:600;">Python</span>
-                <span
+                <span class="project-tag project-tag-django"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(16,185,129,0.1); color:#10b981; font-weight:600;">Django</span>
-                <span
+                <span class="project-tag project-tag-htmx"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(245,158,11,0.12); color:#f59e0b; font-weight:600;">HTMX</span>
-                <span
+                <span class="project-tag project-tag-postgres"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(34,211,238,0.1); color:#22d3ee; font-weight:600;">PostgreSQL</span>
               </div>
               <div style="display: flex; gap: 8px;">
@@ -251,7 +258,7 @@
         <!-- Project 4 – ML Models -->
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="project-card">
-            <div style="
+            <div class="project-logo-frame project-logo-frame-static" style="
               height: 200px;
               background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #1e1b4b 100%);
               display: flex; align-items: center; justify-content: center;
@@ -267,14 +274,14 @@
               <h3>Master's Thesis ML Demo</h3>
               <p>A collection of experiments and predictive models developed during my studies. This repository reflects
                 my early interest in data science and my experience with the Python data stack. (Research Demo)</p>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <span
+              <div class="project-tags">
+                <span class="project-tag project-tag-python"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(139,92,246,0.15); color:#a78bfa; font-weight:600;">Python</span>
-                <span
+                <span class="project-tag project-tag-pandas"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(16,185,129,0.1); color:#10b981; font-weight:600;">Pandas</span>
-                <span
+                <span class="project-tag project-tag-sklearn"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(34,211,238,0.1); color:#22d3ee; font-weight:600;">Scikit-learn</span>
-                <span
+                <span class="project-tag project-tag-jupyter"
                   style="font-size:0.7rem; padding:2px 8px; border-radius:99px; background:rgba(245,158,11,0.12); color:#f59e0b; font-weight:600;">Jupyter</span>
               </div>
               <div style="display: flex; gap: 8px;">
@@ -292,6 +299,43 @@
     </div>
   </section>
 
+  <!-- Project detail overlay -->
+  <div class="modal fade project-modal" id="projectModal" tabindex="-1" role="dialog"
+    aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <button type="button" class="close project-modal-close" data-dismiss="modal"
+          aria-label="Close project details">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <div class="project-modal-grid">
+          <div class="project-modal-gallery">
+            <div id="projectModalCarousel" class="carousel slide" data-ride="false" data-interval="false">
+              <ol class="carousel-indicators" id="projectModalIndicators"></ol>
+              <div class="carousel-inner" id="projectModalSlides"></div>
+              <a class="carousel-control-prev" href="#projectModalCarousel" role="button" data-slide="prev"
+                aria-label="Previous project screenshot">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              </a>
+              <a class="carousel-control-next" href="#projectModalCarousel" role="button" data-slide="next"
+                aria-label="Next project screenshot">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+          <div class="project-modal-info">
+            <div class="project-modal-eyebrow">Project Showcase</div>
+            <h2 id="projectModalTitle"></h2>
+            <div class="project-modal-tech" id="projectModalTech"></div>
+            <p id="projectModalDescription"></p>
+            <div class="project-modal-tags" id="projectModalTags"></div>
+            <div class="project-modal-thumbnails" id="projectModalThumbnails"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="text-center">
     <div class="container">
@@ -307,6 +351,186 @@
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+  <script>
+    const projectData = {
+      flatAnalyzer: {
+        title: 'FlatAnalyzer',
+        description: 'A personal project designed to analyze Polish real estate trends using NBP data. It provides interactive insights into market transactions from 2015 to 2025.',
+        tech: 'Python · FastAPI · NBP Data',
+        icon: '🏠',
+        gradient: 'linear-gradient(135deg, #0a0e1a 0%, #1a2236 40%, #0f172a 100%)',
+        tags: ['Python', 'FastAPI', 'Chart.js', 'pytest'],
+        slides: [
+          {
+            image: 'images/projects/flatanalyzer-home-viewport.png',
+            title: 'City and date range selection',
+            description: 'Choose an available city and the period for the price analysis.'
+          },
+          {
+            image: 'images/projects/flatanalyzer-analysis-viewport.png',
+            title: 'Price statistics and chart',
+            description: 'Latest price, year-over-year change, minimum, maximum and quarterly data.'
+          },
+          {
+            image: 'images/projects/flatanalyzer-compare-viewport.png',
+            title: 'Two-city comparison',
+            description: 'Select two locations and compare their prices and market trends.'
+          }
+        ]
+      },
+      interviewHelper: {
+        title: 'Interview Helper',
+        description: 'A daily training tool for technical interviews. It generates 20 curated questions across Python, FastAPI, Django, SQL, Docker, Kubernetes and AI/RAG.',
+        tech: 'Python · FastAPI · Groq AI · Docker',
+        icon: '🧠',
+        gradient: 'linear-gradient(135deg, #0a1628 0%, #0f2a1a 40%, #0a1628 100%)',
+        tags: ['Python', 'FastAPI', 'Docker', 'Groq AI'],
+        slides: [
+          {
+            image: 'images/projects/interview-helper-home-viewport.png',
+            title: "Today's set of 20 questions",
+            description: "Review theory and practice questions while tracking today's progress."
+          },
+          {
+            image: 'images/projects/interview-helper-answer-viewport.png',
+            title: 'Answer selection and verification',
+            description: 'The app shows the result and a detailed educational explanation.'
+          },
+          {
+            image: 'images/projects/interview-helper-practice-viewport.png',
+            title: 'Practice question filtering',
+            description: 'Separate theory, practice, pending and completed questions.'
+          }
+        ]
+      },
+      dndCreator: {
+        title: 'D&D 5e Character Creator',
+        description: 'A web app for building and managing Dungeons & Dragons 5th Edition characters with automatic stat calculations and containerized deployment.',
+        tech: 'Python · FastAPI · Docker',
+        icon: '⚔️',
+        gradient: 'linear-gradient(135deg, #1a0f2e 0%, #2d1654 40%, #0f0a1e 100%)',
+        tags: ['Python', 'FastAPI', 'Docker', 'D&D 5e'],
+        slides: [
+          {
+            image: 'images/projects/dnd-creator-home-viewport.png',
+            title: 'D&D 5e character creator',
+            description: 'Select a class, race, background, stats and skills.'
+          },
+          {
+            image: 'images/projects/dnd-creator-random-viewport.png',
+            title: 'Generate a complete character',
+            description: 'One click generates stats, equipment and character choices.'
+          },
+          {
+            image: 'images/projects/dnd-spell-selection-viewport.png',
+            title: 'Spell selection',
+            description: 'Choose cantrips and spells by class, level and spellcasting limits.'
+          },
+          {
+            image: 'images/projects/dnd-dice-roll-viewport.png',
+            title: 'Dice-based stat rolling',
+            description: 'Roll 5d6 for each stat and discard the two lowest dice.'
+          },
+          {
+            image: 'images/projects/dnd-character-card-viewport.png',
+            title: 'Generated character card',
+            description: 'Generate and download a printable D&D character sheet as PDF.'
+          },
+          {
+            image: 'images/projects/dnd-spellbook-viewport.png',
+            title: 'Virtual spellbook',
+            description: 'Filter spells by class and level, search and print spell cards.'
+          }
+        ]
+      }
+    };
+
+    function populateProjectModal(projectKey) {
+      const project = projectData[projectKey];
+      if (!project) return;
+
+      document.getElementById('projectModalTitle').textContent = project.title;
+      document.getElementById('projectModalDescription').textContent = project.description;
+      document.getElementById('projectModalTech').textContent = project.tech;
+      const tagClassMap = {
+        Python: 'python',
+        FastAPI: 'fastapi',
+        'Chart.js': 'chartjs',
+        pytest: 'pytest',
+        Docker: 'docker',
+        'Groq AI': 'groq',
+        'D&D 5e': 'dnd',
+        Django: 'django',
+        HTMX: 'htmx',
+        PostgreSQL: 'postgres',
+        Pandas: 'pandas',
+        'Scikit-learn': 'sklearn',
+        Jupyter: 'jupyter'
+      };
+      document.getElementById('projectModalTags').innerHTML = project.tags
+        .map(tag => `<span class="project-modal-tag project-modal-tag-${tagClassMap[tag]}">${tag}</span>`)
+        .join('');
+
+      document.getElementById('projectModalIndicators').innerHTML = project.slides
+        .map((_, index) => `<li data-target="#projectModalCarousel" data-slide-to="${index}"${index === 0 ? ' class="active"' : ''}></li>`)
+        .join('');
+
+      document.getElementById('projectModalSlides').innerHTML = project.slides
+        .map((slide, index) => {
+          const active = index === 0 ? ' active' : '';
+          if (slide.logo) {
+            return `
+              <div class="carousel-item${active}">
+                <div class="project-modal-logo" style="background:${project.gradient}">
+                  <span class="project-modal-logo-icon" aria-hidden="true">${project.icon}</span>
+                  <span class="project-modal-logo-tech">${project.tech}</span>
+                </div>
+                <div class="project-modal-caption">
+                  <strong>${slide.title}</strong>
+                  <span>${slide.description}</span>
+                </div>
+              </div>`;
+          }
+          return `
+            <div class="carousel-item${active}">
+              <img src="${slide.image}" alt="${slide.title}">
+              <div class="project-modal-caption">
+                <strong>${slide.title}</strong>
+                <span>${slide.description}</span>
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      document.getElementById('projectModalThumbnails').innerHTML = project.slides
+        .map((slide, index) => `
+          <button type="button" class="project-modal-thumb${index === 0 ? ' active' : ''}"
+            data-slide-to="${index}" aria-label="Show ${slide.title}">
+            <img src="${slide.image}" alt="">
+            <span>${slide.title}</span>
+          </button>`)
+        .join('');
+
+      document.querySelectorAll('.project-modal-thumb').forEach(button => {
+        button.addEventListener('click', () => {
+          $('#projectModalCarousel').carousel(Number(button.dataset.slideTo));
+        });
+      });
+
+      $('#projectModalCarousel')
+        .off('slid.bs.carousel.projectModal')
+        .on('slid.bs.carousel.projectModal', event => {
+          document.querySelectorAll('.project-modal-thumb').forEach((thumb, index) => {
+            thumb.classList.toggle('active', index === event.to);
+          });
+        });
+      $('#projectModalCarousel').carousel(0);
+    }
+
+    document.querySelectorAll('.project-logo-button').forEach(button => {
+      button.addEventListener('click', () => populateProjectModal(button.dataset.project));
+    });
+  </script>
   <script src="js/dark_mode.js"></script>
 </body>
 

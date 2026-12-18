@@ -126,19 +126,36 @@ nav {
 }
 
 .nav-brand {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 17px;
     font-weight: 700;
     color: var(--green);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.05em;
     text-decoration: none;
     flex-shrink: 0;
-    padding: 10px 0;
+    padding: 8px 0;
+    line-height: 1.15;
 }
 
-.nav-brand::before {
+.nav-brand .brand-title {
+    font-weight: 700;
+    color: inherit;
+}
+
+.nav-brand .brand-title::before {
     content: '> ';
     color: var(--text-muted);
+}
+
+.nav-brand .brand-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: lowercase;
+    padding-left: 20px;
 }
 
 .nav-links {

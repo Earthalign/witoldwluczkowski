@@ -34,6 +34,10 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
+.navbar {
+    padding: 0.65rem 1.5rem !important;
+}
+
 [data-theme="dark"] .nav-link {
     color: var(--text, #ffffff) !important;
 }
@@ -45,6 +49,67 @@
 
 [data-theme="dark"] .navbar-brand {
     color: var(--green, #39ff7e) !important;
+}
+
+.navbar-brand {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.15;
+    padding-top: 0.1rem !important;
+    padding-bottom: 0.1rem !important;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.navbar-brand .brand-title {
+    font-size: 1.38rem;
+    font-weight: 700 !important;
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+}
+
+.navbar-brand .brand-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    opacity: 0.85;
+    white-space: nowrap;
+}
+
+.navbar-nav .nav-link {
+    white-space: nowrap;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .navbar-brand .brand-title {
+        font-size: 1.18rem;
+    }
+
+    .navbar-brand .brand-subtitle {
+        font-size: 0.7rem;
+    }
+
+    .navbar-nav .nav-link {
+        margin: 0 5px !important;
+        font-size: 0.9rem;
+    }
+
+    [href="cv_redesign.html"] {
+        font-size: 0.78rem !important;
+    }
+}
+
+[data-theme="dark"] .navbar-brand .brand-title,
+[data-theme="dark"] .nav-brand .brand-title {
+    color: var(--green, #39ff7e) !important;
+}
+
+[data-theme="dark"] .navbar-brand .brand-subtitle,
+[data-theme="dark"] .nav-brand .brand-subtitle {
+    color: #9ca3af !important;
 }
 
 .navbar-nav .nav-item {
@@ -315,6 +380,16 @@
 
 [data-theme="light"] .navbar-brand {
     color: #111827 !important;
+}
+
+[data-theme="light"] .navbar-brand .brand-title,
+[data-theme="light"] .nav-brand .brand-title {
+    color: #111827 !important;
+}
+
+[data-theme="light"] .navbar-brand .brand-subtitle,
+[data-theme="light"] .nav-brand .brand-subtitle {
+    color: #6b7280 !important;
 }
 
 [data-theme="light"] .nav-link {
