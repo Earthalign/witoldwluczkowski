@@ -422,24 +422,25 @@ h4 {
 }
 
 .project-modal-caption {
-  min-height: 72px;
-  padding: 14px 50px 16px;
+  min-height: 0;
+  padding: 8px 50px;
   background: rgba(15, 23, 42, 0.96);
   text-align: center;
 }
 
 .project-modal-caption strong {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 0;
   color: #ffffff;
   font-size: 0.85rem;
+  line-height: 1.25;
 }
 
 .project-modal-caption span {
   display: block;
   color: #94a3b8;
   font-size: 0.72rem;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 
 .project-modal-info {

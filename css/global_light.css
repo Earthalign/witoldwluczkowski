@@ -1,0 +1,916 @@
+/* ==========================================================================
+   Global Light Theme — "Deep Horizon / Studio Slate"
+   Anti-glare, high-contrast, color-rich palette shared by every page.
+   Eliminates harsh pure-white surfaces while maintaining WCAG AA/AAA clarity.
+   Dark theme ([data-theme="dark"]) is completely untouched.
+   ========================================================================== */
+
+html[data-theme="light"] {
+  /* Core layered slate-mist surfaces (zero glaring #ffffff slabs) */
+  --lt-bg: #dbe3ee;
+  --lt-bg-alt: #cfdae9;
+  --lt-bg-section: #e1e8f2;
+  --lt-surface: #e8eef5;
+  --lt-surface-raised: #eef3f9;
+  --lt-surface-sunk: #d1dce9;
+  --lt-nav-bg: rgba(212, 223, 237, 0.90);
+  --lt-nav-drawer: #dce5f0;
+
+  /* Borders & shadows */
+  --lt-border: #adc0d6;
+  --lt-border-strong: #86a0be;
+  --lt-shadow-sm: 0 4px 14px rgba(15, 27, 45, 0.08);
+  --lt-shadow-md: 0 12px 32px rgba(15, 27, 45, 0.11);
+  --lt-shadow-lg: 0 22px 52px rgba(15, 27, 45, 0.16);
+  --lt-shadow-glow: 0 10px 28px rgba(11, 110, 102, 0.24);
+
+  /* Ink-rich typography */
+  --lt-text: #0f1b2d;
+  --lt-text-secondary: #263850;
+  --lt-text-muted: #3b506b;
+
+  /* Harmonious multi-accent palette (teal + sapphire + royal violet + amber) */
+  --lt-teal: #0b6e66;
+  --lt-teal-ink: #095f58;
+  --lt-teal-soft: rgba(11, 110, 102, 0.13);
+  --lt-teal-border: rgba(11, 110, 102, 0.34);
+
+  --lt-blue: #1d4ed8;
+  --lt-blue-deep: #1e40af;
+  --lt-blue-soft: rgba(29, 78, 216, 0.12);
+  --lt-blue-border: rgba(29, 78, 216, 0.30);
+
+  --lt-violet: #5b21b6;
+  --lt-violet-soft: rgba(91, 33, 182, 0.12);
+  --lt-violet-border: rgba(91, 33, 182, 0.30);
+
+  --lt-emerald: #047857;
+  --lt-amber: #b45309;
+
+  /* Deep midnight-slate anchor surface (footer, CV sidebar, terminal card) */
+  --lt-anchor-bg: linear-gradient(165deg, #102035 0%, #162b46 58%, #0f2a36 100%);
+  --lt-anchor-border: #253d5c;
+  --lt-anchor-text: #edf2f7;
+  --lt-anchor-muted: #a9bbd0;
+  --lt-anchor-accent: #5eead4;
+  --lt-anchor-accent2: #93c5fd;
+
+  /* Hero atmospheric gradient */
+  --lt-hero-bg:
+    radial-gradient(circle at 14% 18%, rgba(11, 110, 102, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(29, 78, 216, 0.20), transparent 42%),
+    radial-gradient(circle at 60% 95%, rgba(91, 33, 182, 0.14), transparent 45%),
+    linear-gradient(135deg, #c6d5e9 0%, #d4e0ef 48%, #c7dfe1 100%);
+
+  /* Override shared design tokens so style.css & dark_theme.css stay consistent */
+  --bg: var(--lt-bg);
+  --bg2: var(--lt-surface);
+  --bg3: var(--lt-surface-sunk);
+  --bg4: #c3d1e2;
+  --line: var(--lt-border);
+  --green: var(--lt-teal-ink);
+  --green-dim: var(--lt-teal);
+  --green-glow: var(--lt-teal-soft);
+  --text: var(--lt-text);
+  --text-dim: var(--lt-text-secondary);
+  --text-muted: var(--lt-text-muted);
+  --nav-bg: var(--lt-nav-bg);
+  --btn-primary-bg: var(--lt-teal);
+  --btn-primary-text: #f4f8fc;
+  --btn-primary-hover: #085852;
+  --primary: var(--lt-text);
+  --secondary: var(--lt-blue);
+  --accent: var(--lt-teal);
+  --bg-color: var(--lt-bg-alt);
+  --text-dark: var(--lt-text);
+  --text-light: #edf2f7;
+  --card-bg: var(--lt-surface);
+
+  /* Override legacy cv.css tokens */
+  --cv-sidebar-bg: #13253d;
+  --cv-sidebar-text: #edf2f7;
+  --cv-accent: #0b6e66;
+  --cv-accent2: #1d4ed8;
+  --cv-title-color: #0f1b2d;
+  --cv-muted: #3b506b;
+  --cv-border: #adc0d6;
+  --cv-entry-bg: #e8eef5;
+  --cv-tag-bg: rgba(11, 110, 102, 0.14);
+  --cv-tag-color: #095f58;
+}
+
+/* ── Base canvas ── */
+html[data-theme="light"] body {
+  background: var(--lt-bg);
+  color: var(--lt-text);
+}
+
+html[data-theme="light"] body::before {
+  opacity: 0.022;
+}
+
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4 {
+  color: var(--lt-text);
+}
+
+html[data-theme="light"] strong {
+  color: var(--lt-text);
+}
+
+html[data-theme="light"] ::selection {
+  background: rgba(11, 110, 102, 0.24);
+  color: #0f1b2d;
+}
+
+/* ── Navigation (consistent frosted slate-glass bar across every page) ── */
+html[data-theme="light"] .navbar,
+html[data-theme="light"] nav {
+  background: var(--lt-nav-bg) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--lt-border-strong) !important;
+  box-shadow: 0 6px 24px rgba(15, 27, 45, 0.10) !important;
+}
+
+/* Sleek integrated brand mark (replaces clunky black sticker box) */
+html[data-theme="light"] .navbar-brand,
+html[data-theme="light"] .nav-brand {
+  padding: 7px 14px !important;
+  border: 1px solid var(--lt-teal-border) !important;
+  border-left: 3.5px solid var(--lt-teal) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, rgba(232, 238, 245, 0.92), rgba(203, 224, 228, 0.72)) !important;
+  box-shadow: 0 4px 14px rgba(15, 27, 45, 0.08) !important;
+  color: var(--lt-text) !important;
+  text-shadow: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="light"] .navbar-brand:hover,
+html[data-theme="light"] .nav-brand:hover {
+  border-color: var(--lt-teal) !important;
+  box-shadow: 0 6px 18px rgba(11, 110, 102, 0.18) !important;
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .navbar-brand .brand-title,
+html[data-theme="light"] .nav-brand .brand-title {
+  color: var(--lt-text) !important;
+}
+
+html[data-theme="light"] .nav-brand .brand-title::before {
+  color: var(--lt-teal) !important;
+}
+
+html[data-theme="light"] .navbar-brand .brand-subtitle,
+html[data-theme="light"] .nav-brand .brand-subtitle {
+  color: var(--lt-teal-ink) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .nav-link,
+html[data-theme="light"] .nav-links a {
+  color: var(--lt-text-secondary) !important;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-links a:hover {
+  color: var(--lt-teal-ink) !important;
+  background: rgba(11, 110, 102, 0.09);
+  border-color: rgba(11, 110, 102, 0.22);
+}
+
+html[data-theme="light"] .nav-item.active .nav-link,
+html[data-theme="light"] .nav-links a.active {
+  padding: 7px 13px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--lt-teal-border) !important;
+  background: linear-gradient(135deg, rgba(11, 110, 102, 0.16), rgba(29, 78, 216, 0.12)) !important;
+  box-shadow: 0 4px 14px rgba(11, 110, 102, 0.14) !important;
+  color: #074f49 !important;
+}
+
+/* Remove redundant [ ] brackets on active pill on cv_redesign.html */
+html[data-theme="light"] .nav-links a.active::before,
+html[data-theme="light"] .nav-links a.active::after {
+  content: none;
+}
+
+html[data-theme="light"] [href="cv_redesign.html"] {
+  color: var(--lt-blue-deep) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html[data-theme="light"] [href="cv_redesign.html"]:hover {
+  color: var(--lt-teal-ink) !important;
+  background: rgba(29, 78, 216, 0.10) !important;
+  border-color: var(--lt-blue-border) !important;
+}
+
+html[data-theme="light"] .nav-item.active [href="cv_redesign.html"],
+html[data-theme="light"] .nav-links a[href="cv_redesign.html"].active {
+  color: #074f49 !important;
+  background: linear-gradient(135deg, rgba(11, 110, 102, 0.16), rgba(29, 78, 216, 0.12)) !important;
+  border-color: var(--lt-teal-border) !important;
+}
+
+/* Theme toggle */
+html[data-theme="light"] .theme-toggle {
+  border: 1.5px solid var(--lt-teal) !important;
+  background: linear-gradient(135deg, #e2ebf4, #cce2e4) !important;
+  color: #074f49 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(11, 110, 102, 0.14);
+}
+
+html[data-theme="light"] .theme-toggle:hover {
+  background: linear-gradient(135deg, #0b6e66, #1d4ed8) !important;
+  border-color: #0b6e66 !important;
+  color: #f4f8fc !important;
+  box-shadow: 0 6px 18px rgba(11, 110, 102, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Mobile navbar drawer */
+@media (max-width: 991px) {
+  html[data-theme="light"] .navbar-toggler {
+    border-color: var(--lt-teal-border) !important;
+    background-color: var(--lt-surface) !important;
+  }
+
+  html[data-theme="light"] .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%2811, 110, 102, 1%29' stroke-width='2.5' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+  }
+
+  html[data-theme="light"] .navbar-collapse {
+    background-color: var(--lt-nav-drawer) !important;
+    border-bottom: 1px solid var(--lt-border-strong) !important;
+    box-shadow: 0 22px 48px rgba(15, 27, 45, 0.18) !important;
+  }
+
+  html[data-theme="light"] .navbar-collapse .nav-link {
+    color: var(--lt-text) !important;
+  }
+}
+
+/* ── Hero sections (home, about, contact, virtual cv) ── */
+html[data-theme="light"] .hero-section {
+  position: relative;
+  background: var(--lt-hero-bg) !important;
+  color: var(--lt-text);
+  border-bottom: 1px solid var(--lt-border-strong);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+
+html[data-theme="light"] .hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15, 27, 45, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 27, 45, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 95%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-theme="light"] .hero-section h1 {
+  background: linear-gradient(110deg, #0f1b2d 0%, #0b6e66 52%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(11, 110, 102, 0.10));
+}
+
+html[data-theme="light"] .hero-section p {
+  color: var(--lt-text-secondary);
+  opacity: 1;
+  font-weight: 500;
+}
+
+/* ── Content sections (alternating depth so pages never feel flat) ── */
+html[data-theme="light"] .section-content,
+html[data-theme="light"] .section-content.bg-white,
+html[data-theme="light"] section.bg-white {
+  background: var(--lt-bg-section) !important;
+  border-bottom: 1px solid rgba(134, 160, 190, 0.35);
+}
+
+html[data-theme="light"] .section-content:not(.bg-white) {
+  background: var(--lt-bg-alt) !important;
+}
+
+html[data-theme="light"] .feature-text h2,
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .about-card h3 {
+  color: var(--lt-text);
+}
+
+html[data-theme="light"] .feature-text h2 {
+  letter-spacing: -0.025em;
+}
+
+html[data-theme="light"] .feature-text p,
+html[data-theme="light"] .about-card p {
+  color: var(--lt-text-secondary);
+}
+
+html[data-theme="light"] .feature-row img {
+  border: 1px solid rgba(15, 27, 45, 0.18);
+  box-shadow: 0 22px 48px rgba(15, 27, 45, 0.22) !important;
+}
+
+/* Contact page links — crisp interactive pill rows */
+html[data-theme="light"] .feature-text p a[href^="mailto:"],
+html[data-theme="light"] .feature-text p a[href*="linkedin"],
+html[data-theme="light"] .feature-text p a[href*="facebook"] {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lt-teal-ink) !important;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(11, 110, 102, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+html[data-theme="light"] .feature-text p a[href^="mailto:"]:hover,
+html[data-theme="light"] .feature-text p a[href*="linkedin"]:hover,
+html[data-theme="light"] .feature-text p a[href*="facebook"]:hover {
+  color: var(--lt-blue) !important;
+  border-color: var(--lt-blue);
+}
+
+html[data-theme="light"] .feature-text p i.fa-envelope {
+  color: var(--lt-teal-ink);
+}
+
+html[data-theme="light"] .feature-text p i.fa-linkedin {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .feature-text p i.fa-facebook {
+  color: var(--lt-blue);
+}
+
+/* ── About cards (rich dual-accent pillars) ── */
+html[data-theme="light"] .section-subtitle {
+  color: var(--lt-teal-ink) !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .about-card {
+  border: 1px solid var(--lt-border) !important;
+  background: var(--lt-surface) !important;
+  box-shadow: var(--lt-shadow-md) !important;
+}
+
+html[data-theme="light"] .about-card::before {
+  background: linear-gradient(180deg, var(--lt-teal), var(--lt-blue)) !important;
+  height: 100%;
+  width: 4px;
+  opacity: 0.72;
+  transition: opacity 0.25s ease, width 0.25s ease;
+}
+
+html[data-theme="light"] .about-card:hover {
+  background: var(--lt-surface-raised) !important;
+  border-color: var(--lt-teal) !important;
+  box-shadow: 0 20px 44px rgba(15, 27, 45, 0.16) !important;
+}
+
+html[data-theme="light"] .about-card:hover::before {
+  opacity: 1;
+  width: 5px;
+}
+
+html[data-theme="light"] .about-card-icon {
+  background: linear-gradient(135deg, rgba(11, 110, 102, 0.16), rgba(29, 78, 216, 0.12)) !important;
+  border: 1px solid var(--lt-teal-border) !important;
+  color: var(--lt-teal-ink) !important;
+}
+
+html[data-theme="light"] .section-content .row > .col-md-6:nth-child(3) .about-card-icon {
+  background: linear-gradient(135deg, rgba(91, 33, 182, 0.16), rgba(29, 78, 216, 0.14)) !important;
+  border-color: var(--lt-violet-border) !important;
+  color: var(--lt-violet) !important;
+}
+
+html[data-theme="light"] .section-content .row > .col-md-6:nth-child(3) .about-card::before {
+  background: linear-gradient(180deg, var(--lt-violet), var(--lt-blue)) !important;
+}
+
+html[data-theme="light"] .about-card p strong {
+  color: var(--lt-text);
+  font-weight: 700;
+}
+
+/* ── Terminal Card (contact.html) — crisp dark dev terminal anchor ── */
+html[data-theme="light"] .terminal-card {
+  background: linear-gradient(165deg, #101d30 0%, #14253d 100%) !important;
+  border: 1px solid #2b4361 !important;
+  color: #dbe6f2 !important;
+  box-shadow:
+    0 24px 52px rgba(15, 27, 45, 0.26),
+    0 0 0 1px rgba(94, 234, 212, 0.12) !important;
+}
+
+html[data-theme="light"] .terminal-card:hover {
+  border-color: rgba(94, 234, 212, 0.45) !important;
+  box-shadow:
+    0 28px 60px rgba(15, 27, 45, 0.30),
+    0 0 0 1px rgba(94, 234, 212, 0.24) !important;
+}
+
+html[data-theme="light"] .terminal-card .terminal-header {
+  background: #1a2d47 !important;
+  border-bottom: 1px solid #28405f !important;
+}
+
+html[data-theme="light"] .terminal-card .terminal-title {
+  color: #a9bbd0 !important;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .terminal-card .terminal-body {
+  color: #dbe6f2 !important;
+}
+
+html[data-theme="light"] .terminal-card .terminal-command {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .terminal-card .prompt {
+  color: #5eead4 !important;
+}
+
+html[data-theme="light"] .terminal-card .terminal-output {
+  color: #fdba74 !important;
+}
+
+html[data-theme="light"] .terminal-card .terminal-key {
+  color: #7dd3fc !important;
+}
+
+html[data-theme="light"] .terminal-card .terminal-punct {
+  color: #cbd5e1 !important;
+}
+
+/* ── Buttons (vibrant gradient hierarchy) ── */
+html[data-theme="light"] .btn-custom,
+html[data-theme="light"] .btn {
+  background: linear-gradient(135deg, #0b6e66 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 8px 22px rgba(15, 68, 118, 0.24) !important;
+  color: #f4f8fc !important;
+  border: 1px solid transparent;
+}
+
+html[data-theme="light"] .btn-custom:hover,
+html[data-theme="light"] .btn:hover {
+  box-shadow: 0 12px 28px rgba(15, 68, 118, 0.34) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+html[data-theme="light"] .btn-outline {
+  background: var(--lt-surface) !important;
+  border: 1.5px solid var(--lt-teal) !important;
+  color: var(--lt-teal-ink) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .btn-outline:hover {
+  background: var(--lt-teal-soft) !important;
+  border-color: var(--lt-teal-ink) !important;
+  color: #074f49 !important;
+}
+
+/* Preserve purposeful button color roles */
+html[data-theme="light"] .btn-custom[style*="10b981"] {
+  background: linear-gradient(135deg, #047857 0%, #0b6e66 100%) !important;
+  box-shadow: 0 8px 22px rgba(4, 120, 87, 0.24) !important;
+}
+
+html[data-theme="light"] .btn-custom[style*="0077b5"] {
+  background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 8px 22px rgba(3, 105, 161, 0.26) !important;
+}
+
+html[data-theme="light"] .btn-custom[style*="6b7280"] {
+  border: 1px solid #475569 !important;
+  background: linear-gradient(135deg, #334155 0%, #475569 100%) !important;
+  box-shadow: 0 8px 20px rgba(30, 41, 59, 0.20) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .btn-custom[style*="8b5cf6"] {
+  background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%) !important;
+  box-shadow: 0 8px 22px rgba(109, 40, 217, 0.26) !important;
+  color: #f5f3ff !important;
+}
+
+/* CV hero PDF button hierarchy */
+html[data-theme="light"] #generatePdfBtn {
+  background: linear-gradient(135deg, #047857 0%, #0b6e66 100%) !important;
+}
+
+html[data-theme="light"] #generatePdfSmallBtn {
+  background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%) !important;
+}
+
+html[data-theme="light"] #generatePdfNoPhotoBtn {
+  background: linear-gradient(135deg, #5b21b6 0%, #4338ca 100%) !important;
+}
+
+/* ── Legacy Virtual CV (cv.html) — dark midnight sidebar + soft slate main ── */
+html[data-theme="light"] .cv-section {
+  background: var(--lt-bg) !important;
+}
+
+html[data-theme="light"] .cv-wrapper {
+  border: 1px solid var(--lt-border-strong) !important;
+  box-shadow: var(--lt-shadow-lg) !important;
+}
+
+/* Keep sidebar deeply anchored so white/light text is razor-sharp & readable */
+html[data-theme="light"] .cv-sidebar {
+  background: var(--lt-anchor-bg) !important;
+  color: var(--lt-anchor-text) !important;
+  border-right: 1px solid var(--lt-anchor-border) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-name {
+  color: #f8fafc !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-role {
+  color: var(--lt-anchor-accent) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-photo {
+  border-color: var(--lt-anchor-accent) !important;
+  box-shadow: 0 0 0 7px rgba(94, 234, 212, 0.14) !important;
+  background-color: #162b46 !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-sidebar-title {
+  color: var(--lt-anchor-accent) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-contact-list li,
+html[data-theme="light"] .cv-sidebar .cv-contact-list a,
+html[data-theme="light"] .cv-sidebar .cv-contact-list span,
+html[data-theme="light"] .cv-sidebar .cv-skill-name,
+html[data-theme="light"] .cv-sidebar .cv-lang-name {
+  color: var(--lt-anchor-text) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-contact-list li i {
+  color: var(--lt-anchor-accent2) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-contact-list a:hover {
+  color: var(--lt-anchor-accent) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-skill-bar {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-skill-fill {
+  background: linear-gradient(90deg, #2dd4bf, #60a5fa) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-tag {
+  background: rgba(94, 234, 212, 0.14) !important;
+  color: #99f6e4 !important;
+  border: 1px solid rgba(94, 234, 212, 0.34) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-lang-native {
+  background: rgba(52, 211, 153, 0.18) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.42) !important;
+}
+
+html[data-theme="light"] .cv-sidebar .cv-lang-c1 {
+  background: rgba(96, 165, 250, 0.18) !important;
+  color: #bfdbfe !important;
+  border: 1px solid rgba(96, 165, 250, 0.42) !important;
+}
+
+/* Soft anti-glare main CV column */
+html[data-theme="light"] .cv-main {
+  background: var(--lt-surface) !important;
+  color: var(--lt-text) !important;
+}
+
+html[data-theme="light"] .cv-main-title {
+  color: var(--lt-teal-ink) !important;
+  border-bottom: 2px solid var(--lt-border-strong) !important;
+}
+
+html[data-theme="light"] .cv-summary-text,
+html[data-theme="light"] .cv-bullets li {
+  color: var(--lt-text-secondary) !important;
+}
+
+html[data-theme="light"] .cv-bullets li::marker {
+  color: var(--lt-teal) !important;
+}
+
+html[data-theme="light"] .cv-entry-title {
+  color: var(--lt-text) !important;
+}
+
+html[data-theme="light"] .cv-entry-role {
+  color: var(--lt-blue) !important;
+}
+
+html[data-theme="light"] .cv-entry-location,
+html[data-theme="light"] .cv-entry-location i {
+  color: var(--lt-text-muted) !important;
+}
+
+html[data-theme="light"] .cv-entry::before {
+  background: linear-gradient(180deg, var(--lt-teal), var(--lt-blue), transparent) !important;
+  width: 2.5px;
+}
+
+html[data-theme="light"] .cv-date {
+  background: linear-gradient(135deg, #0b6e66, #1d4ed8) !important;
+  color: #f4f8fc !important;
+  box-shadow: 0 4px 12px rgba(15, 68, 118, 0.20);
+}
+
+html[data-theme="light"] .cv-gdpr {
+  color: var(--lt-text-muted) !important;
+  border-top-color: var(--lt-border) !important;
+}
+
+/* ── Modern CV (cv_redesign.html) — crisp cards on calm slate-mist canvas ── */
+html[data-theme="light"] .hero {
+  background: var(--lt-hero-bg) !important;
+  max-width: none !important;
+  padding-left: max(2rem, calc((100% - 1400px) / 2 + 2rem)) !important;
+  padding-right: max(2rem, calc((100% - 1400px) / 2 + 2rem)) !important;
+  border-bottom: 1px solid var(--lt-border-strong) !important;
+}
+
+html[data-theme="light"] .hero-eyebrow,
+html[data-theme="light"] .hero-eyebrow::before {
+  color: var(--lt-teal-ink) !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .hero-name {
+  color: var(--lt-text) !important;
+}
+
+html[data-theme="light"] .cursor {
+  background: var(--lt-teal) !important;
+}
+
+html[data-theme="light"] .hero-role {
+  color: var(--lt-text-muted) !important;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .hero-role span:nth-child(1) { color: var(--lt-teal-ink) !important; }
+html[data-theme="light"] .hero-role span:nth-child(2) { color: var(--lt-blue) !important; }
+html[data-theme="light"] .hero-role span:nth-child(3) { color: var(--lt-emerald) !important; }
+html[data-theme="light"] .hero-role span:nth-child(4) { color: var(--lt-violet) !important; }
+
+html[data-theme="light"] .cv-layout {
+  background: transparent !important;
+}
+
+/* Wrappers MUST stay transparent so cards pop off the canvas */
+html[data-theme="light"] .main-col,
+html[data-theme="light"] .sidebar {
+  background: transparent !important;
+  border: none !important;
+}
+
+html[data-theme="light"] .sidebar-block {
+  background: var(--lt-surface) !important;
+  border: 1px solid var(--lt-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--lt-shadow-sm) !important;
+}
+
+html[data-theme="light"] .sidebar-block-title {
+  background: linear-gradient(90deg, rgba(11, 110, 102, 0.13), rgba(29, 78, 216, 0.08)) !important;
+  border-bottom: 1px solid var(--lt-border) !important;
+  color: var(--lt-teal-ink) !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .sidebar-block-title i {
+  color: var(--lt-blue) !important;
+}
+
+html[data-theme="light"] .contact-list i {
+  color: var(--lt-teal-ink) !important;
+}
+
+html[data-theme="light"] .contact-list a,
+html[data-theme="light"] .contact-list span {
+  color: var(--lt-text-secondary) !important;
+}
+
+html[data-theme="light"] .contact-list a:hover {
+  color: var(--lt-blue) !important;
+}
+
+html[data-theme="light"] .skill-label {
+  color: var(--lt-text) !important;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .skill-label span {
+  color: var(--lt-teal-ink) !important;
+}
+
+html[data-theme="light"] .skill-track {
+  height: 5px !important;
+  background: var(--lt-surface-sunk) !important;
+  border-radius: 99px !important;
+}
+
+html[data-theme="light"] .skill-fill {
+  background: linear-gradient(90deg, var(--lt-teal), var(--lt-blue)) !important;
+  border-radius: 99px !important;
+}
+
+html[data-theme="light"] .tag {
+  border: 1px solid var(--lt-teal-border) !important;
+  background: rgba(11, 110, 102, 0.10) !important;
+  color: var(--lt-teal-ink) !important;
+  font-weight: 600;
+  border-radius: 6px !important;
+}
+
+html[data-theme="light"] .tag:hover {
+  background: rgba(29, 78, 216, 0.14) !important;
+  border-color: var(--lt-blue-border) !important;
+  color: var(--lt-blue-deep) !important;
+}
+
+html[data-theme="light"] .lang-name {
+  color: var(--lt-text) !important;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .lang-native {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #6ee7b7 !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .lang-c1 {
+  background: #dbeafe !important;
+  color: #1e40af !important;
+  border: 1px solid #93c5fd !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .section-icon {
+  background: linear-gradient(135deg, rgba(11, 110, 102, 0.16), rgba(29, 78, 216, 0.12)) !important;
+  border: 1px solid var(--lt-teal-border) !important;
+  color: var(--lt-teal-ink) !important;
+}
+
+html[data-theme="light"] .section-title {
+  color: var(--lt-teal-ink) !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .section-line {
+  background: linear-gradient(90deg, var(--lt-border-strong), transparent) !important;
+}
+
+html[data-theme="light"] .entry,
+html[data-theme="light"] .edu-entry {
+  background: var(--lt-surface) !important;
+  border: 1px solid var(--lt-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--lt-shadow-sm) !important;
+}
+
+html[data-theme="light"] .entry::before {
+  width: 3.5px !important;
+  background: linear-gradient(180deg, var(--lt-teal), var(--lt-blue)) !important;
+  opacity: 0.72;
+}
+
+html[data-theme="light"] .entry:hover,
+html[data-theme="light"] .edu-entry:hover {
+  background: var(--lt-surface-raised) !important;
+  border-color: var(--lt-teal-border) !important;
+  box-shadow: var(--lt-shadow-md) !important;
+}
+
+html[data-theme="light"] .entry:hover::before {
+  opacity: 1;
+}
+
+html[data-theme="light"] .entry-company,
+html[data-theme="light"] .edu-school {
+  color: var(--lt-text) !important;
+}
+
+html[data-theme="light"] .entry-role,
+html[data-theme="light"] .edu-degree {
+  color: var(--lt-blue) !important;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .entry-location,
+html[data-theme="light"] .edu-location {
+  color: var(--lt-text-muted) !important;
+}
+
+html[data-theme="light"] .entry-date,
+html[data-theme="light"] .edu-date {
+  background: linear-gradient(135deg, rgba(11, 110, 102, 0.13), rgba(29, 78, 216, 0.10));
+  border: 1px solid var(--lt-teal-border);
+  color: #074f49 !important;
+  font-weight: 700;
+  padding: 4px 10px !important;
+  border-radius: 99px;
+}
+
+html[data-theme="light"] .entry-bullets {
+  border-top-color: var(--lt-border) !important;
+}
+
+html[data-theme="light"] .entry-bullets li {
+  color: var(--lt-text-secondary) !important;
+}
+
+html[data-theme="light"] .entry-bullets li::before {
+  color: var(--lt-teal) !important;
+}
+
+html[data-theme="light"] .entry-bullets strong {
+  color: var(--lt-text) !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .gdpr {
+  background: var(--lt-surface-sunk) !important;
+  border: 1px solid var(--lt-border) !important;
+  border-radius: 10px !important;
+  color: var(--lt-text-muted) !important;
+}
+
+/* ── Global anchored footer (identical rich dark slate across ALL 6 pages) ── */
+html[data-theme="light"] footer {
+  background: var(--lt-anchor-bg) !important;
+  border-top: 2px solid rgba(94, 234, 212, 0.30) !important;
+  color: var(--lt-anchor-muted) !important;
+}
+
+html[data-theme="light"] footer p {
+  color: var(--lt-anchor-muted) !important;
+}
+
+html[data-theme="light"] .footer-links a,
+html[data-theme="light"] .social-links a {
+  color: #dbe6f2 !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+html[data-theme="light"] .footer-links a:hover,
+html[data-theme="light"] .social-links a:hover {
+  color: var(--lt-anchor-accent) !important;
+  transform: translateY(-2px);
+}
+
+/* ── Preserve clean print/PDF light output ── */
+@media print {
+  html[data-theme="light"] body,
+  html[data-theme="light"] .cv-section,
+  html[data-theme="light"] .cv-main {
+    background: #ffffff !important;
+  }
+}
+
+body.generating-pdf .cv-section,
+body.generating-pdf .cv-main {
+  background: #ffffff !important;
+}
